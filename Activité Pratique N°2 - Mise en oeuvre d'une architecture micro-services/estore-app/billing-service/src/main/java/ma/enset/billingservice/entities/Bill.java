@@ -18,6 +18,7 @@ public class Bill {
     private Long id;
     private Date billingDate;
     private Long customerId;
+    private Double total;
     @OneToMany(mappedBy = "bill")
     private List<ProductItem> productItems;
     @Transient

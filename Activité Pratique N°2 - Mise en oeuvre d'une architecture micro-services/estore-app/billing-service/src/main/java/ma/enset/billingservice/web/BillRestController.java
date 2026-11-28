@@ -30,6 +30,11 @@ public class BillRestController {
         return billServiceInterface.getBill(id);
     }
 
+    @PostMapping("/bills")
+    public Bill addBill(Bill bill){
+        return billServiceInterface.addBill(bill);
+    }
+
     @ExceptionHandler
     public String errorHandler(Exception ex){
         return ex.getMessage();

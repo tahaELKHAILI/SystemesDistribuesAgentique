@@ -8,7 +8,9 @@ import ma.enset.billingservice.repository.BillRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.util.Date;
 import java.util.List;
+import java.util.UUID;
 
 @Component
 public class BillServiceInterfaceImpl implements BillServiceInterface {
@@ -63,6 +65,13 @@ public class BillServiceInterfaceImpl implements BillServiceInterface {
 
     @Override
     public Bill addBill(Bill bill) {
-        return null;
+        Bill newBill = Bill.builder()
+                .customerId(bill.getCustomerId())
+                .billingDate(new Date())
+                .productItems(bill.getProductItems())
+                .customer(bill.getCustomer())
+                .total(bill.getTotal())
+                .build();
+        return billRepository.save(bill);
     }
 }
