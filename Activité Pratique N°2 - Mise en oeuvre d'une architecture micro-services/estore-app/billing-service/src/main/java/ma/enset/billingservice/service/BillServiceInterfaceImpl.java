@@ -72,6 +72,6 @@ public class BillServiceInterfaceImpl implements BillServiceInterface {
                 .customer(bill.getCustomer())
                 .total(bill.getTotal())
                 .build();
-        return billRepository.save(bill);
+        return billRepository.save(newBill);
     }
 }
