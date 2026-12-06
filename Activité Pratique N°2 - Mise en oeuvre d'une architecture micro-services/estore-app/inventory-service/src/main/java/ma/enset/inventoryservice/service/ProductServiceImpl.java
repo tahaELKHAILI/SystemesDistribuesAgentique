@@ -44,7 +44,7 @@ public class ProductServiceImpl implements ProductServiceInterface {
         Product updateProduct = productRepository.findById(id).orElseThrow(()->
                 new ProductNotFoundException(String.format("There is no product with ID %d", id)));
 
-        if(product.getName() != null) updateProduct.setName(product.getName());
+        if(!product.getName().isBlank()) updateProduct.setName(product.getName());
         if(product.getPrice() != null) updateProduct.setPrice(product.getPrice());
         if(product.getQuantity() != null) updateProduct.setQuantity(product.getQuantity());
 
