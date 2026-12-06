@@ -44,8 +44,8 @@ public class CustomerServiceImpl implements CustomerServiceInterface{
         Customer customerModify = customerRepository.findById(id).orElseThrow(() ->
                 new CustomerNotFoundException(String.format("There is no customer with the id %d", id)));
 
-        if(customer.getName() != null) customerModify.setName(customer.getName());
-        if(customer.getEmail() != null) customerModify.setEmail(customer.getEmail());
+        if(!customer.getName().isBlank()) customerModify.setName(customer.getName());
+        if(!customer.getEmail().isBlank()) customerModify.setEmail(customer.getEmail());
 
         return customerRepository.save(customerModify);
     }
