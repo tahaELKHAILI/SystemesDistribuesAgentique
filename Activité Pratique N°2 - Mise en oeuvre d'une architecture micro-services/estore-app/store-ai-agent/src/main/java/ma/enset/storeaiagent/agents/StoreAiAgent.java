@@ -5,11 +5,11 @@ import org.springframework.ai.tool.ToolCallbackProvider;
 import org.springframework.stereotype.Component;
 
 @Component
-public class BankAiAgent {
+public class StoreAiAgent {
 
     private ChatClient chatClient;
 
-    public BankAiAgent(ChatClient.Builder chatClientBuilder, ToolCallbackProvider tools){
+    public StoreAiAgent(ChatClient.Builder chatClientBuilder, ToolCallbackProvider tools){
         this.chatClient = chatClientBuilder
                 .defaultSystem("""
                         You are an assistant who is supposed to be helping with management of products
