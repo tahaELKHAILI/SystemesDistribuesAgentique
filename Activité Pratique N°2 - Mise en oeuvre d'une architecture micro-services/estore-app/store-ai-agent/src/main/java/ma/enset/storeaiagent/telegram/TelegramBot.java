@@ -6,6 +6,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.bots.TelegramLongPollingBot;
 import org.telegram.telegrambots.meta.TelegramBotsApi;
+import org.telegram.telegrambots.meta.api.methods.ActionType;
+import org.telegram.telegrambots.meta.api.methods.send.SendChatAction;
 import org.telegram.telegrambots.meta.api.methods.send.SendMessage;
 import org.telegram.telegrambots.meta.api.objects.Update;
 import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
@@ -36,17 +38,16 @@ public class TelegramBot extends TelegramLongPollingBot {
 
     @Override
     public void onUpdateReceived(Update request) {
-        if(!request.hasMessage())
-            return;
-        if(request.getMessage().hasText()){
+        try{
+            if(!request.hasMessage())
+                return;
             String text = request.getMessage().getText();
             Long id = request.getMessage().getChatId();
-            SendMessage reply = new SendMessage(id.toString(),"Echo:"+text);
-            try{
-                execute(reply);
-            }catch (TelegramApiException ex){
-                ex.printStackTrace();
-            }
+            sendTyping(id);
+            String botReply = storeAiAgent.chat(text);
+            sendMessage(id, botReply);
+        }catch (TelegramApiException ex){
+            ex.printStackTrace();
         }
     }
 
@@ -63,5 +64,18 @@ public class TelegramBot extends TelegramLongPollingBot {
     @Override
     public void onRegister() {
         System.out.println("registered");
+    }
+
+    private void sendMessage(Long id, String message) throws TelegramApiException{
+        SendMessage reply = new SendMessage(id.toString(),message);
+        execute(reply);
+    }
+
+    private void sendTyping(Long chatId) throws TelegramApiException {
+        SendChatAction sendChatAction = new SendChatAction();
+        sendChatAction.setChatId(String.valueOf(chatId));
+        sendChatAction.setAction(ActionType.TYPING);
+        execute(sendChatAction);
+
     }
 }
