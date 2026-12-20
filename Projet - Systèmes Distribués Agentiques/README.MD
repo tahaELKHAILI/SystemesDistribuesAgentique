@@ -1,5 +1,4 @@
-# Activité Pratique N°2 : Architecture Micro-services & Agent IA (Spring Cloud, Spring AI & MCP)
-
+# Projet - Systèmes Distribués Agentiques
 Ce projet s'inscrit dans le cadre du cours de **Systèmes Distribués et Architectures Agentiques**. Il met en œuvre un écosystème complet de micro-services bancaires (**EBank**) intégrant la découverte de services, le routage dynamique, la tolérance aux pannes ainsi qu'un **Agent IA** connecté aux services métiers via le protocole **MCP (Model Context Protocol)**.
 
 ---
