@@ -1,1 +1,78 @@
-<p>customer-list-component works!</p>
+<div class="container mt-4">
+  <div class="card shadow border-secondary border-opacity-25">
+    <div class="card-header bg-dark text-white py-3 border-bottom border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+      <h5 class="mb-0 fw-bold d-flex align-items-center gap-2">
+        <i class="bi bi-people text-info"></i>
+        <span>Customers List</span>
+      </h5>
+      <span class="badge bg-info text-dark fw-semibold">
+        {{ customers ? customers.length : 0 }} Total
+      </span>
+    </div>
+
+    <div class="card-body p-4">
+      @if (isLoading) {
+        <div class="d-flex flex-column align-items-center justify-content-center my-5">
+          <div class="spinner-border text-info mb-2" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+          <span class="text-muted fw-medium">Loading customers...</span>
+        </div>
+
+      } @else if (errorMessage) {
+        <div class="alert alert-danger border-danger border-opacity-25 d-flex align-items-center justify-content-between mb-0" role="alert">
+          <div>
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            <strong>Error:</strong> {{ errorMessage }}
+          </div>
+        </div>
+
+      } @else if (customers) {
+        <div class="table-responsive col-lg-15 mx-auto">
+
+          <button class="btn btn-info text-dark fw-semibold d-inline-flex align-items-center gap-2 px-3 rounded-2 shadow-sm mb-3">
+            <i class="bi bi-person-plus"></i>
+            <span>Add customer</span>
+          </button>
+
+          <table class="table table-hover align-middle text-center mb-0">
+            <thead class="table-dark">
+            <tr>
+              <th class="py-3">ID</th>
+              <th class="py-3">Name</th>
+              <th class="py-3">Email</th>
+              <th class="py-3"></th>
+            </tr>
+            </thead>
+            <tbody>
+              @for (c of customers; track c.id) {
+                <tr>
+                  <td>
+                    <span class="badge bg-dark text-info border border-secondary border-opacity-25">
+                      #{{ c.id }}
+                    </span>
+                  </td>
+                  <td class="fw-semibold">{{ c.name }}</td>
+                  <td class="text-muted">{{ c.email }}</td>
+                  <td>
+                    <button class="btn btn-outline-info btn-sm fw-medium d-inline-flex align-items-center gap-1 px-3 rounded-2">
+                      <i class="bi bi-pen"></i>
+                      <span>Update</span>
+                    </button>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="3" class="text-center text-muted py-5">
+                    <i class="bi bi-inbox fs-3 text-info d-block mb-2"></i>
+                    No customers found.
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+  </div>
+</div>
