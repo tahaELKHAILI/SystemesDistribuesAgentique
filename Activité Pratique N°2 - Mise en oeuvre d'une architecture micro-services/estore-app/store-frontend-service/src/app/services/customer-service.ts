@@ -14,4 +14,8 @@ export class CustomerService {
   public getAllCustomers():Observable<Array<CustomerModel>>{
     return this.http.get<Array<CustomerModel>>(environment.customer_backend+'/customers');
   }
+
+  public addCustomer(customer:CustomerModel){
+    return this.http.post(environment.customer_backend+'/customers', customer)
+  }
 }

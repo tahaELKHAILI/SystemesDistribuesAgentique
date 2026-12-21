@@ -22,6 +22,11 @@ export class CustomerListComponent implements OnInit{
   }
 
   loadCustomers(){
+
+    this.isLoading = true;
+    this.errorMessage = "";
+    this.cdr.detectChanges();
+
     this.customerService.getAllCustomers()
       .subscribe({
       next: value => {
