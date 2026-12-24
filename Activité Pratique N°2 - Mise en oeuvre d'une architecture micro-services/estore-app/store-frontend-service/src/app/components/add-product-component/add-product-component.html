@@ -83,3 +83,88 @@
     </div>
   </div>
 </div>
+<div class="container mt-4">
+  <div class="col-md-8 col-lg-6 mx-auto">
+    <div class="card shadow border-secondary border-opacity-25">
+      <div class="card-header bg-dark text-white py-3 border-bottom border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 fw-bold d-flex align-items-center gap-2">
+          <i class="bi bi-bag-plus text-info"></i>
+          <span>Add Product</span>
+        </h5>
+      </div>
+
+      <div class="card-body p-4">
+        <form [formGroup]="newProductFormGroup" (ngSubmit)="handleAddProduct()">
+          <div class="mb-3">
+            <label class="form-label fw-semibold text-dark">Name</label>
+            <div class="input-group">
+              <span class="input-group-text bg-dark text-info border-secondary border-opacity-25">
+                <i class="bi bi-box-seam"></i>
+              </span>
+              <input
+                type="text"
+                class="form-control border-secondary border-opacity-25"
+                formControlName="name"
+                placeholder="Enter product name"
+              />
+            </div>
+            @if (newProductFormGroup.controls['name'].touched && newProductFormGroup.controls['name'].invalid) {
+              <small class="text-danger mt-1 d-block">Product name is required.</small>
+            }
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold text-dark">Price</label>
+            <div class="input-group">
+              <span class="input-group-text bg-dark text-info border-secondary border-opacity-25">
+                <i class="bi bi-currency-dollar"></i>
+              </span>
+              <input
+                type="number"
+                step="0.01"
+                min="0"
+                class="form-control border-secondary border-opacity-25"
+                formControlName="price"
+                placeholder="0.00"
+              />
+            </div>
+            @if (newProductFormGroup.controls['price'].touched && newProductFormGroup.controls['price'].invalid) {
+              <small class="text-danger mt-1 d-block">Please enter a valid price.</small>
+            }
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label fw-semibold text-dark">Quantity</label>
+            <div class="input-group">
+              <span class="input-group-text bg-dark text-info border-secondary border-opacity-25">
+                <i class="bi bi-123"></i>
+              </span>
+              <input
+                type="number"
+                min="0"
+                step="1"
+                class="form-control border-secondary border-opacity-25"
+                formControlName="quantity"
+                placeholder="Enter stock quantity"
+              />
+            </div>
+            @if (newProductFormGroup.controls['quantity'].touched && newProductFormGroup.controls['quantity'].invalid) {
+              <small class="text-danger mt-1 d-block">Please enter a valid quantity.</small>
+            }
+          </div>
+
+          <div class="d-flex justify-content-end gap-2">
+            <button
+              type="submit"
+              [disabled]="!newProductFormGroup.valid"
+              class="btn btn-info text-dark fw-semibold d-inline-flex align-items-center gap-2 px-4 rounded-2 shadow-sm"
+            >
+              <i class="bi bi-save2"></i>
+              <span>Save Product</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
