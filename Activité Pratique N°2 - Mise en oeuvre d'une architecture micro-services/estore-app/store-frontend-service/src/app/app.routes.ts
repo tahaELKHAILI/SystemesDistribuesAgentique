@@ -4,6 +4,7 @@ import {HomeComponent} from './components/home-component/home-component';
 import {AddCustomerComponent} from './components/add-customer-component/add-customer-component';
 import {UpdateCustomerComponent} from './components/update-customer-component/update-customer-component';
 import {ProductListComponent} from './components/product-list-component/product-list-component';
+import {AddProductComponent} from './components/add-product-component/add-product-component';
 
 export const routes: Routes = [
   {component:HomeComponent, path:""},
@@ -11,5 +12,6 @@ export const routes: Routes = [
   {component:CustomerListComponent, path:'customers'},
   {component:AddCustomerComponent, path:'new-customer'},
   {component:UpdateCustomerComponent, path:'update-customer/:id'},
-  {component:ProductListComponent, path:'products'}
+  {component:ProductListComponent, path:'products'},
+  {component:AddProductComponent, path:'new-product'},
 ];

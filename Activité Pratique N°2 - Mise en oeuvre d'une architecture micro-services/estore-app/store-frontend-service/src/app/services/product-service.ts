@@ -14,4 +14,8 @@ export class ProductService {
   public getAllProducts():Observable<Array<ProductModel>>{
     return this.http.get<Array<ProductModel>>(environment.product_backend+'/products');
   }
+
+  public addProduct(product:ProductModel){
+    return this.http.post(environment.product_backend+'/products', product)
+  }
 }
